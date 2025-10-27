@@ -27,7 +27,7 @@ class BeritaResource extends Resource
     }
     public static function getPluralModelLabel(): string
     {
-        return 'Daftar berita';
+        return 'Berita';
     }
 
     protected static ?string $navigationGroup = 'Kelola Informasi';

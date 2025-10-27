@@ -7,7 +7,7 @@
 
 @section('content')
 <x-Hero-Header
-    title="Prestasi Kami"
+    title="Prestasi"
     :breadcrumb="[
         ['label' => 'Beranda', 'url' => route('beranda')],
         ['label' => 'Prestasi', 'url' => route('informasi.prestasi')]

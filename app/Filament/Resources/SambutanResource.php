@@ -27,9 +27,9 @@ class SambutanResource extends Resource
         return $form
             ->schema([
                 Forms\Components\TextInput::make('nama_kepala_sekolah')
-                    ->label('Nama Kepala Sekolah')
+                    ->label('Nama Kepala Madrasah')
                     ->required()
-                    ->placeholder('Masukkan Nama Kepala Sekolah')
+                    ->placeholder('Masukkan Nama Kepala Madrasah')
                     ->maxLength(255),
 
                 Forms\Components\FileUpload::make('foto_kepala_sekolah')
@@ -37,7 +37,7 @@ class SambutanResource extends Resource
                     ->disk('public')
                     ->directory('sambutan')
                     ->required()
-                    ->label('foto kepala sekolah')
+                    ->label('foto kepala Madrasah')
                     ->placeholder('Maks: 5MB, Format: JPG, JPEG, PNG')
                     ->maxSize(5120)
                     ->acceptedFileTypes(['image/jpeg', 'image/jpg', 'image/png'])
@@ -80,11 +80,11 @@ class SambutanResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('nama_kepala_sekolah')
-                    ->label('Nama Kepala Sekolah')
+                    ->label('Nama Kepala Madrasah')
                     ->toggleable()
                     ->wrap(),
                 Tables\Columns\ImageColumn::make('foto_kepala_sekolah')
-                    ->label('Foto Kepala Sekolah')
+                    ->label('Foto Kepala Madrasah')
                     ->disk('public')
                     ->toggleable()
                     ->wrap(),

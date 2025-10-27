@@ -19,7 +19,7 @@
 
 <body>
 
-    <x-Navbar.navbar />
+    <x-navbar />
 
     <main>
         <!-- Konten halaman -->

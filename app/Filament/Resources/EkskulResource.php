@@ -19,7 +19,7 @@ class EkskulResource extends Resource
 {
     protected static ?string $model = Ekskul::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-user-group';
+    protected static ?string $navigationIcon = 'heroicon-o-flag';
 
     protected static ?string $navigationGroup = 'Kelola Program & Ekstrakurikuler';
 
@@ -31,7 +31,7 @@ class EkskulResource extends Resource
 
     public static function getPluralModelLabel(): string
     {
-        return 'Daftar Organisasi & Ekstrakurikuler';
+        return 'Organisasi & Ekstrakurikuler';
     }
 
     public static function form(Form $form): Form
@@ -133,15 +133,13 @@ class EkskulResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('judul')
                     ->label('Judul')
-                    ->searchable()
-                    ->sortable()
                     ->wrap()
+                    ->searchable()
                     ->toggleable()
                     ->limit(30),
                 Tables\Columns\TextColumn::make('kategori')
                     ->label('Kategori')
                     ->searchable()
-                    ->sortable()
                     ->wrap()
                     ->toggleable()
                     ->limit(30),
@@ -171,11 +169,13 @@ class EkskulResource extends Resource
                     ->label('Dibuat Pada')
                     ->wrap()
                     ->toggleable()
+                    ->sortable()
                     ->dateTime('d M Y - H:i'),
                 Tables\Columns\TextColumn::make('updated_at')
                     ->label('Diperbarui Pada')
                     ->wrap()
-                    ->toggleable()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true)
                     ->dateTime('d M Y - H:i'),
             ])
             ->filters([

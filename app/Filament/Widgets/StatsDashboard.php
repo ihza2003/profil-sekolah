@@ -39,15 +39,15 @@ class StatsDashboard extends BaseWidget
                 ->descriptionIcon('heroicon-o-trophy')
                 ->color('success'),
 
-            Stat::make('Ekstrakurikuler', $jumlahekskul)
+            Stat::make('Organisasi & Ekstrakurikuler', $jumlahekskul)
                 ->url(route('filament.admin.resources.ekskuls.index'))
-                ->description('Kelola ekskul')
+                ->description('Kelola organisasi & ekskul')
                 ->descriptionIcon('heroicon-o-flag')
                 ->color('success'),
 
             Stat::make('Program Unggulan', $jumlahprogram)
                 ->url(route('filament.admin.resources.programs.index'))
-                ->description('Kelola program')
+                ->description('Kelola program unggulan')
                 ->descriptionIcon('heroicon-o-light-bulb')
                 ->color('success'),
 
@@ -60,7 +60,8 @@ class StatsDashboard extends BaseWidget
             Stat::make('Fasilitas', $jumlahfasilitas)
                 ->url(route('filament.admin.resources.fasilitas.index'))
                 ->description('Kelola fasilitas')
-                ->descriptionIcon('heroicon-o-building-library')
+                ->descriptionIcon('heroicon-o-building-office')
+                // ->descriptionIcon('heroicon-o-building-library')
                 ->color('success'),
 
             Stat::make('Testimoni', $jumlahtestimoni)

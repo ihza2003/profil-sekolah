@@ -24,7 +24,7 @@ class ProgramResource extends Resource
 
     public static function getPluralModelLabel(): string
     {
-        return 'Daftar Program unggulan';
+        return 'Program unggulan';
     }
 
     public static function getNavigationLabel(): string
@@ -138,14 +138,12 @@ class ProgramResource extends Resource
                 Tables\Columns\TextColumn::make('judul')
                     ->label('Judul')
                     ->searchable()
-                    ->sortable()
                     ->wrap()
                     ->toggleable()
                     ->limit(30),
                 Tables\Columns\TextColumn::make('kategori')
                     ->label('Kategori')
                     ->searchable()
-                    ->sortable()
                     ->wrap()
                     ->toggleable()
                     ->limit(30),
@@ -175,6 +173,7 @@ class ProgramResource extends Resource
                 Tables\Columns\TextColumn::make('created_at')
                     ->label('Dibuat Pada')
                     ->wrap()
+                    ->sortable()
                     ->dateTime('d M Y - H:i')
                     ->toggleable(),
 
@@ -182,6 +181,7 @@ class ProgramResource extends Resource
                     ->label('Diperbarui Pada')
                     ->wrap()
                     ->dateTime('d M Y - H:i')
+                    ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([

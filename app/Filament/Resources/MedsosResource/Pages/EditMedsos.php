@@ -21,4 +21,9 @@ class EditMedsos extends EditRecord
     //         Actions\DeleteAction::make(),
     //     ];
     // }
+
+    public function getTitle(): string
+    {
+        return 'Ubah Media Sosial Sekolah';
+    }
 }

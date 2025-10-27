@@ -30,7 +30,7 @@ class BerandaController extends Controller
         $sambutan = Sambutan::with('admin')->latest()->first();
         $statistik = StatistikSekolah::latest()->first();
         $beritaTerbaru = Berita::with('admin')->latest()->take(3)->get();
-        $testimoni = Testimoni::with('admin')->latest()->take(6)->get();
+        $testimoni = Testimoni::with('admin')->latest()->take(4)->get();
         return view('pages.landing.beranda', compact('beritaTerbaru', 'testimoni', 'sambutan', 'statistik'));
     }
 

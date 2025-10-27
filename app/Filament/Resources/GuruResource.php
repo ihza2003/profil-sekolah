@@ -32,6 +32,7 @@ class GuruResource extends Resource
                 Forms\Components\TextInput::make('nama')
                     ->label('Nama Guru')
                     ->required()
+                    ->placeholder('Masukkan Nama Guru')
                     ->maxLength(255),
 
                 Forms\Components\TextInput::make('nip')
@@ -46,7 +47,7 @@ class GuruResource extends Resource
                 Forms\Components\TextInput::make('riwayat_pendidikan')
                     ->required()
                     ->label('Riwayat Pendidikan Terakhir')
-                    ->placeholder('S1 Pendidikan'),
+                    ->placeholder('Contoh: S1 Pendidikan'),
 
                 Forms\Components\TextInput::make('email')
                     ->label('Email Guru')
@@ -89,27 +90,23 @@ class GuruResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('nama')
                     ->label('Nama Guru')
-                    ->sortable()
                     ->searchable()
                     ->toggleable(),
 
                 Tables\Columns\TextColumn::make('nip')
                     ->label('NIP Guru')
-                    ->sortable()
                     ->searchable()
                     ->toggleable(isToggledHiddenByDefault: true),
 
                 Tables\Columns\TextColumn::make('riwayat_pendidikan')
                     ->label('Riwayat Pendidikan Terakhir')
                     ->wrap()
-                    ->sortable()
                     ->searchable()
                     ->toggleable(),
 
                 Tables\Columns\TextColumn::make('email')
                     ->label('Email Guru')
                     ->wrap()
-                    ->sortable()
                     ->searchable()
                     ->toggleable(isToggledHiddenByDefault: true),
 
@@ -120,18 +117,22 @@ class GuruResource extends Resource
                     ->toggleable(),
                 Tables\Columns\TextColumn::make('mapel.nama')
                     ->label('Mata Pelajaran')
+                    ->toggleable()
                     ->listWithLineBreaks(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->label('Dibuat Pada')
                     ->wrap()
                     ->dateTime('d M Y - H:i')
-                    ->toggleable(),
+                    ->toggleable()
+                    ->sortable(),
                 Tables\Columns\TextColumn::make('updated_at')
                     ->label('Diperbarui Pada')
                     ->wrap()
                     ->dateTime('d M Y - H:i')
+                    ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 //
             ])

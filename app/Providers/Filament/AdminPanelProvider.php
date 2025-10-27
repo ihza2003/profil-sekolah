@@ -35,6 +35,7 @@ class AdminPanelProvider extends PanelProvider
             ->sidebarFullyCollapsibleOnDesktop()
             ->profile(isSimple: false)
             ->spa()
+            ->darkMode(false)
             ->colors([
                 'primary' => Color::Blue,
             ])

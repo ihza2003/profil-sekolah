@@ -28,7 +28,11 @@ class KelasResource extends Resource
                     ->label('Nama Kelas')
                     ->required()
                     ->placeholder('contoh: VII')
-                    ->maxLength(50),
+                    ->maxLength(50)
+                    ->unique(ignoreRecord: true)
+                    ->validationMessages([
+                        'unique' => 'Nama kelas sudah pernah diinput.',
+                    ]),
 
 
                 Forms\Components\Select::make('tingkat')
@@ -60,16 +64,32 @@ class KelasResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('nama')
                     ->label('Nama Kelas')
-                    ->sortable()
+                    ->toggleable()
                     ->searchable(),
 
                 Tables\Columns\TextColumn::make('tingkat')
                     ->label('Tingkat')
-                    ->sortable(),
+                    ->toggleable()
+                    ->searchable(),
 
                 Tables\Columns\TextColumn::make('kurikulums.nama_kurikulum')
                     ->label('Kurikulum')
+                    ->toggleable()
                     ->listWithLineBreaks(),
+
+                Tables\Columns\TextColumn::make('created_at')
+                    ->label('Dibuat Pada')
+                    ->wrap()
+                    ->dateTime('d M Y - H:i')
+                    ->toggleable()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                Tables\Columns\TextColumn::make('updated_at')
+                    ->label('Diperbarui Pada')
+                    ->wrap()
+                    ->dateTime('d M Y - H:i')
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
 
             ])
             ->filters([

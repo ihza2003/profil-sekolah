@@ -12,7 +12,7 @@ class CreateInformasippdb extends CreateRecord
 
     public function getTitle(): string
     {
-        return 'Tambahkan Informasi PPDB';
+        return 'Buat Informasi PPDB';
     }
 
     protected function getRedirectUrl(): string

@@ -102,7 +102,7 @@
     {{-- Alamat Orang Tua / wali --}}
     <div class="mb-3">
         <label class="form-label">Alamat Rumah Orang Tua / Wali <span class="text-danger">*</span></label>
-        <textarea class="form-control @error('alamat_ortu') is-invalid @enderror" name="alamat_ortu" rows="4" placeholder="Tuliskan alamat lengkap rumah anda" required>{{ old('alamat_ortu') }}</textarea>
+        <textarea class="form-control @error('alamat_ortu') is-invalid @enderror" name="alamat_ortu" rows="4" required>{{ old('alamat_ortu') }}</textarea>
         @error('alamat_ortu') <div class="invalid-feedback">{{ $message }}</div> @enderror
     </div>
 

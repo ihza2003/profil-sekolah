@@ -24,7 +24,7 @@
                     <a href="{{ $medsos->facebook }}" class="icon facebook" target="_blank"><i class="bi bi-facebook"></i></a>
                     @endif
                     @if($medsos?->twitter)
-                    <a href="{{$medsos->twitter}}" class="icon twitter" target="_blank"><i class="bi bi-twitter"></i></a>
+                    <a href="{{$medsos->twitter}}" class="icon twitter" target="_blank"><i class="bi bi-twitter-x"></i></a>
                     @endif
                     @if($medsos?->instagram)
                     <a href="{{ $medsos->instagram }}" class="icon instagram" target="_blank"><i class="bi bi-instagram"></i></a>

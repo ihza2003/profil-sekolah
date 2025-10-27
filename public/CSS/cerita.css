@@ -27,7 +27,7 @@
 
 /* Untuk card title dan layout */
 .card-title {
-    font-size: 1.3rem;
+    font-size: 1.25rem;
     color: #003366 !important;
     transition: color 0.2s ease-in-out;
 }

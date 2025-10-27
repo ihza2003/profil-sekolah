@@ -28,7 +28,7 @@
                         <li><a class="dropdown-item {{ Request::routeIs('profile.struktur') ? 'active' : '' }}"
                                 href="{{ route('profile.struktur') }}">Struktur Organisasi</a></li>
                         <li><a class="dropdown-item {{ Request::routeIs('profile.akreditasi') ? 'active' : '' }}"
-                                href="{{ route('profile.akreditasi') }}">Sertifikat Akreditasi Madrasah</a></li>
+                                href="{{ route('profile.akreditasi') }}">Sertifikat Akreditasi</a></li>
                         <li><a class="dropdown-item {{ Request::routeIs('profile.fasilitas') ? 'active' : '' }}"
                                 href="{{ route('profile.fasilitas') }}">Fasilitas</a></li>
                         <li><a class="dropdown-item {{ Request::routeIs('profile.guru') ? 'active' : '' }}

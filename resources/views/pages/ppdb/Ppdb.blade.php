@@ -40,22 +40,26 @@
                 <h4 class="fw-bold mb-3">Jadwal Pendaftaran</h4>
                 <ul class="list-unstyled flex-grow-1">
                     <li>
-                        📅 Pendaftaran:
+                        <i class="bi bi-calendar-event me-1" style="font-size: 1rem;"></i>
+                        Pendaftaran:
                         {{ \Carbon\Carbon::parse($informasi_ppdb->tanggal_mulai)->translatedFormat("d F Y") }}
                         –
                         {{ \Carbon\Carbon::parse($informasi_ppdb->tanggal_selesai)->translatedFormat("d F Y") }}
                     </li>
 
+
                     @if($informasi_ppdb->tanggal_pengumuman)
                     <li>
-                        📢 Pengumuman:
+                        <i class="bi bi-megaphone me-1" style="font-size: 1rem;"></i>
+                        Pengumuman:
                         {{ \Carbon\Carbon::parse($informasi_ppdb->tanggal_pengumuman)->translatedFormat("d F Y") }}
                     </li>
                     @endif
 
                     @if($informasi_ppdb->tanggal_daftar_ulang_mulai && $informasi_ppdb->tanggal_daftar_ulang_selesai)
                     <li>
-                        📌 Daftar Ulang:
+                        <i class="bi bi-pin-angle me-1" style="font-size: 1rem;"></i>
+                        Daftar Ulang:
                         {{ \Carbon\Carbon::parse($informasi_ppdb->tanggal_daftar_ulang_mulai)->translatedFormat("d F Y") }}
                         –
                         {{ \Carbon\Carbon::parse($informasi_ppdb->tanggal_daftar_ulang_selesai)->translatedFormat("d F Y") }}

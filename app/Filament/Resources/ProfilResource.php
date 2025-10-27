@@ -80,7 +80,11 @@ class ProfilResource extends Resource
                     ->required()
                     ->placeholder('<iframe src="https://www.google.com/maps/embed?..."></iframe>')
                     ->helperText('klik "Bagikan" → "Sematkan peta", Salin kode <iframe> dari Google Maps -> lalu tempel di sini.')
-                    ->maxLength(1000),
+                    ->maxLength(1000)
+                    ->rule('regex:/<iframe.*src="https:\/\/www\.google\.com\/maps\/embed.*<\/iframe>/i')
+                    ->validationMessages([
+                        'regex' => 'Format tidak valid. Pastikan Anda menempelkan kode <iframe> dari Google Maps.',
+                    ]),
 
                 Forms\Components\FileUpload::make('logo')
                     ->label('Logo Sekolah')
@@ -110,44 +114,38 @@ class ProfilResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('nama')
                     ->label('Nama Sekolah')
-                    ->sortable()
                     ->wrap()
                     ->toggleable()
                     ->limit(30),
 
                 Tables\Columns\TextColumn::make('telepon')
                     ->label('Telepon')
-                    ->sortable()
+                    ->toggleable()
                     ->wrap(),
 
                 Tables\Columns\TextColumn::make('alamat')
                     ->label('Alamat')
-                    ->sortable()
                     ->wrap()
                     ->toggleable()
                     ->limit(30),
 
                 Tables\Columns\TextColumn::make('email')
                     ->label('Email')
-                    ->sortable()
                     ->toggleable()
                     ->wrap(),
 
                 Tables\Columns\TextColumn::make('nsm')
                     ->label('NSM')
-                    ->sortable()
                     ->toggleable()
                     ->wrap(),
 
                 Tables\Columns\TextColumn::make('npsn')
                     ->label('NPSN')
-                    ->sortable()
                     ->toggleable()
                     ->wrap(),
 
                 Tables\Columns\TextColumn::make('tagline')
-                    ->label('tagline Sekolah')
-                    ->sortable()
+                    ->label('Tagline Sekolah')
                     ->toggleable()
                     ->wrap(),
 
@@ -173,7 +171,7 @@ class ProfilResource extends Resource
                 Tables\Columns\TextColumn::make('updated_at')
                     ->label('Diperbarui Pada')
                     ->dateTime()
-                    ->toggleable()
+                    ->toggleable(isToggledHiddenByDefault: true)
                     ->wrap()
                     ->sortable(),
             ])

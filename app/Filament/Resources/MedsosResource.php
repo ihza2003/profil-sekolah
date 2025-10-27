@@ -67,9 +67,9 @@ class MedsosResource extends Resource
                     ->placeholder('https://twitter.com/...')
                     ->maxLength(255)
                     ->nullable()
-                    ->rules(['nullable', 'url', 'starts_with:https://twitter.com,https://www.twitter.com'])
+                    ->rules(['nullable', 'url', 'starts_with:https://twitter.com,https://www.twitter.com,https://x.com,https://www.x.com'])
                     ->validationMessages([
-                        'starts_with' => 'Link tidak valid. Pastikan link Twitter dimulai dengan "https://twitter.com/" atau "https://www.twitter.com/".',
+                        'starts_with' => 'Link tidak valid. Pastikan link dimulai dengan "https://x.com/" atau "https://twitter.com/".',
                     ]),
 
                 Forms\Components\TextInput::make('tiktok')
@@ -137,8 +137,8 @@ class MedsosResource extends Resource
                     ->toggleable()
                     ->dateTime('d M Y - H:i'),
                 Tables\Columns\TextColumn::make('updated_at')
-                    ->label('Diupdate Pada')
-                    ->toggleable()
+                    ->label('Diperbarui Pada')
+                    ->toggleable(isToggledHiddenByDefault: true)
                     ->dateTime('d M Y - H:i'),
             ])
             ->filters([

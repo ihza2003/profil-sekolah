@@ -14,5 +14,4 @@
     ]" />
 <x-Search-ui route="{{ route('informasi.berita.search') }}" />
 <x-berita.Konten-berita :berita="$berita" />
-
 @endsection

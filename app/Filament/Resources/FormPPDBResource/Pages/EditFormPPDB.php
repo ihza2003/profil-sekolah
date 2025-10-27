@@ -21,7 +21,7 @@ class EditFormPPDB extends EditRecord
 
     public function getTitle(): string
     {
-        return 'Edit Data Siswa Baru';
+        return 'Ubah Data Siswa Baru';
     }
 
     protected function getRedirectUrl(): string

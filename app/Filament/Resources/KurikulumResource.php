@@ -28,11 +28,12 @@ class KurikulumResource extends Resource
                 Forms\Components\TextInput::make('nama_kurikulum')
                     ->label('Nama Kurikulum')
                     ->required()
+                    ->placeholder('Masukkan Nama Kurikulum')
                     ->maxLength(255),
 
                 Forms\Components\Select::make('mapel')
                     ->label('Mata Pelajaran')
-                    ->placeholder('Pilih Mata Pelajaran yang diajarkan')
+                    ->placeholder('Pilih Mata Pelajaran untuk kurikulum')
                     ->multiple()
                     ->relationship('mapel', 'nama')
                     ->preload()
@@ -58,21 +59,22 @@ class KurikulumResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('nama_kurikulum')
                     ->label('Nama Kurikulum')
-                    ->sortable()
                     ->limit(30)
                     ->searchable(),
 
                 Tables\Columns\TextColumn::make('mapel.nama')
-                    ->label('Mapel')
+                    ->label('Mata Pelajaran')
                     ->listWithLineBreaks(),
 
                 Tables\Columns\TextColumn::make('created_at')
                     ->label('Dibuat Pada')
                     ->dateTime('d M Y - H:i')
+                    ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('updated_at')
                     ->label('Diperbarui Pada')
                     ->dateTime('d M Y - H:i')
+                    ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([

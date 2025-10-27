@@ -23,4 +23,9 @@ class EditEkskul extends EditRecord
     {
         return $this->getResource()::getUrl('index');
     }
+
+    public function getTitle(): string
+    {
+        return 'Ubah Organisasi & Ekstrakurikuler';
+    }
 }

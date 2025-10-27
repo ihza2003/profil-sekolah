@@ -76,6 +76,7 @@ class TestimoniResource extends Resource
                     ->directory('testimoni')
                     ->imagePreviewHeight('150')
                     ->required()
+                    ->maxSize(5120)
                     ->label('Foto')
                     ->acceptedFileTypes(['image/jpeg', 'image/png'])
                     ->placeholder('Format gambar: jpg, jpeg, png. Ukuran maksimal: 5MB.')

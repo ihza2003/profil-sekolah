@@ -10,7 +10,7 @@
 @section('content')
 
 <x-Hero-Header
-    title="Organisasi & Ekskul"
+    title="Organisasi & Ekstrakulikuler"
     :breadcrumb="[
         ['label' => 'Beranda', 'url' => route('beranda')],
         ['label' => 'Organisasi & Ekskul', 'url' => route('akademik.ekstrakurikuler')]

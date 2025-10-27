@@ -2,9 +2,10 @@
 
 namespace App\Filament\Resources\PengaturanWebsiteResource\Pages;
 
-use App\Filament\Resources\PengaturanWebsiteResource;
 use Filament\Actions;
+use App\Models\PengaturanWebsite;
 use Filament\Resources\Pages\ListRecords;
+use App\Filament\Resources\PengaturanWebsiteResource;
 
 class ListPengaturanWebsites extends ListRecords
 {
@@ -13,7 +14,8 @@ class ListPengaturanWebsites extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            Actions\CreateAction::make(),
+            Actions\CreateAction::make()
+                ->visible(fn() => PengaturanWebsite::count() < 1),
         ];
     }
 }

@@ -30,7 +30,7 @@ class InformasippdbResource extends Resource
 
     public static function getPluralModelLabel(): string
     {
-        return 'Daftar Informasi PPDB';
+        return 'Informasi PPDB';
     }
 
     public static function form(Form $form): Form
@@ -90,7 +90,6 @@ class InformasippdbResource extends Resource
                             $set('syarat_pendaftaran', collect($state)->map(fn($item) => ['syarat_pendaftaran' => $item])->toArray());
                         }
                     })
-
                     ->addActionLabel('Tambah Syarat'),
 
                 Forms\Components\Repeater::make('prosedur_pendaftaran')
@@ -165,21 +164,18 @@ class InformasippdbResource extends Resource
                 Tables\Columns\TextColumn::make('tanggal_mulai')
                     ->date()
                     ->label('Tanggal Mulai')
-                    ->sortable()
                     ->searchable()
                     ->wrap()
                     ->toggleable(),
                 Tables\Columns\TextColumn::make('tanggal_selesai')
                     ->date()
                     ->label('Tanggal Selesai')
-                    ->sortable()
                     ->searchable()
                     ->wrap()
                     ->toggleable(),
                 Tables\Columns\TextColumn::make('tanggal_pengumuman')
                     ->date()
                     ->label('Tanggal Pengumuman')
-                    ->sortable()
                     ->searchable()
                     ->wrap()
                     ->toggleable(isToggledHiddenByDefault: true),
@@ -187,14 +183,12 @@ class InformasippdbResource extends Resource
                 Tables\Columns\TextColumn::make('tanggal_daftar_ulang_mulai')
                     ->date()
                     ->label('Daftar Ulang Mulai')
-                    ->sortable()
                     ->searchable()
                     ->wrap()
                     ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('tanggal_daftar_ulang_selesai')
                     ->date()
                     ->label('Daftar Ulang Selesai')
-                    ->sortable()
                     ->searchable()
                     ->wrap()
                     ->toggleable(isToggledHiddenByDefault: true),
@@ -205,6 +199,7 @@ class InformasippdbResource extends Resource
                 Tables\Columns\TextColumn::make('tahun')
                     ->label('Tahun')
                     ->wrap()
+                    ->searchable()
                     ->toggleable(),
                 Tables\Columns\TextColumn::make('jam_operasional_hari')
                     ->label('Hari Operasional')
@@ -227,6 +222,7 @@ class InformasippdbResource extends Resource
                         return is_array($state) ? implode(', ', $state) : $state;
                     })
                     ->wrap()
+                    ->limit(80)
                     ->toggleable(),
                 Tables\Columns\TextColumn::make('prosedur_pendaftaran')
                     ->label('Prosedur Pendaftaran')
@@ -234,6 +230,7 @@ class InformasippdbResource extends Resource
                         return is_array($state) ? implode(', ', $state) : $state;
                     })
                     ->wrap()
+                    ->limit(80)
                     ->toggleable(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->label('Dibuat Pada')

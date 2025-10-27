@@ -27,7 +27,7 @@ class GaleriResource extends Resource
 
     public static function getPluralModelLabel(): string
     {
-        return 'Daftar Galeri';
+        return 'Galeri';
     }
 
     public static function form(Form $form): Form
@@ -38,7 +38,7 @@ class GaleriResource extends Resource
                     ->required()
                     ->maxLength(100)
                     ->label('Judul Galeri')
-                    ->placeholder('Masukkan Judul Galeri, Maks: 100 Karakter'),
+                    ->placeholder('Masukkan Judul Galeri maksimal 100 karakter'),
 
                 Forms\Components\FileUpload::make('gambar')
                     ->required()

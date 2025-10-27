@@ -250,7 +250,7 @@ class FormPPDBResource extends Resource
                             ->numeric()
                             ->placeholder('Contoh: 1000000, 2000000, dst.'),
                         TextInput::make('hp_ibu')
-                            ->label('No HP Ibu')
+                            ->label('No. Telp / HP Ibu')
                             ->numeric()
                             ->required()
                             ->placeholder('Contoh: 08123456789'),
@@ -269,6 +269,7 @@ class FormPPDBResource extends Resource
                                 'Wali' => 'Wali',
                             ])
                             ->required()
+                            ->placeholder('Pilih Status Keluarga')
                             ->label('Status Keluarga'),
                     ])->columns(2),
 
@@ -419,6 +420,7 @@ class FormPPDBResource extends Resource
                                 'ditolak' => 'ditolak',
                             ])
                             ->required()
+                            ->placeholder('Pilih Status Verifikasi')
                             ->label('Status Verifikasi'),
                         Select::make('status_kelulusan')
                             ->options([
@@ -428,6 +430,7 @@ class FormPPDBResource extends Resource
                                 'tidak_lulus' => 'Tidak Lulus',
                             ])
                             ->required()
+                            ->placeholder('Pilih Status Kelulusan')
                             ->label('Status Kelulusan'),
                     ])->columns(2),
 

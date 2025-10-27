@@ -19,4 +19,9 @@ class CreateEkskul extends CreateRecord
     {
         return 'berhasil menambahkan ekstrakurikuler';
     }
+
+    public function getTitle(): string
+    {
+        return 'Buat Organisasi & Ekstrakurikuler';
+    }
 }

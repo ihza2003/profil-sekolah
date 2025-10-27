@@ -13,25 +13,20 @@
                     <div class="col-md-8">
                         <div class="card-body">
                             <!-- Nama -->
-                            <h5 class="card-title fw-bold text-primary mb-2">
+                            <h5 class="card-title fw-bold mb-2">
                                 {{ $g->nama }}
                             </h5>
-
-                            <p class="text-muted mb-2">
+                            <p class=" mb-2">
                                 <strong class="me-2">NIP : </strong> {{ $g?->nip }}
                             </p>
-
-
                             <p class="mb-2">
                                 <strong>Email :</strong> {{ $g->email }}
                             </p>
-
                             <!-- Pendidikan -->
                             <p class="text-success d-flex align-items-center mb-2">
                                 <i class="bi bi-mortarboard-fill fs-4 me-4"></i>
                                 {{ $g->{"riwayat_pendidikan"} }}
                             </p>
-
                             <!-- Mapel -->
                             @if($g?->mapel->isNotEmpty())
                             <div class="card-text mb-2">

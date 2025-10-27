@@ -89,12 +89,12 @@ class FasilitasResource extends Resource
                     ->toggleable(),
 
                 Tables\Columns\TextColumn::make('created_at')
-                    ->label('Create')
+                    ->label('Dibuat Pada')
                     ->wrap()
                     ->toggleable()
                     ->dateTime('d M Y - H:i'),
                 Tables\Columns\TextColumn::make('updated_at')
-                    ->label('Update')
+                    ->label('Diperbarui Pada')
                     ->wrap()
                     ->toggleable()
                     ->dateTime('d M Y - H:i'),

@@ -34,7 +34,7 @@ class StrukturResource extends Resource
             ->schema([
                 Forms\Components\FileUpload::make('gambar')
                     ->required()
-                    ->label('Upload Gambar')
+                    ->label('Upload Gambar Struktur Organisasi')
                     ->columnSpanFull()
                     ->disk('public')
                     ->directory('struktur')

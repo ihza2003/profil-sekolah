@@ -19,10 +19,9 @@ main {
 /* style hero header konten */
 .hero-header {
     padding: 90px 0;
-    background-position: center 20%;
+    background-position: center 55%;
     background-size: cover;
     background-repeat: no-repeat;
-    background-attachment: fixed;
 }
 
 .hero-header h2 {
@@ -217,6 +216,8 @@ main {
     .pencarian {
         width: 100% !important;
     }
+
+
 
     .hero-header h2 {
         font-size: 1.4rem !important;

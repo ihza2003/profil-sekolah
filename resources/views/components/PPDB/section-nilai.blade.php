@@ -1,6 +1,7 @@
 <div class="row g-3">
     <div class="col-md-12 mt-5 text-center">
         <h2 class="fs-6 fw-bolder">Data Nilai Rata-Rata Raport Tiap Semester & Nilai Rata-Rata Ujian Sekolah/Madrasah</h2>
+        <p class="fw-normal">Isilah data nilai yang diminta dengan sebenar-benarnya.</p>
     </div>
 
     {{-- Kelas 4 --}}

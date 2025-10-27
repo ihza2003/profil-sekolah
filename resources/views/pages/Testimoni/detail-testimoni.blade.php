@@ -53,11 +53,11 @@
             </div>
 
             <!-- Tombol Kembali -->
-            <div class="text-center">
+            <!-- <div class="text-center">
                 <a href="{{ route('beranda.testimoni') }}" class="btn btn-outline-primary rounded-pill btn-back px-4 py-2">
                     <i class="bi bi-arrow-left-circle"></i> Kembali
                 </a>
-            </div>
+            </div> -->
         </div>
     </div>
 </div>

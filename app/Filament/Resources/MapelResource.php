@@ -17,13 +17,13 @@ class MapelResource extends Resource
 {
     protected static ?string $model = Mapel::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-archive-box';
 
     protected static ?string $navigationGroup = 'Manajemen Akademik';
 
     public static function getPluralModelLabel(): string
     {
-        return 'Daftar Mata Pelajaran';
+        return 'Mata Pelajaran';
     }
 
     protected static ?string $navigationLabel = 'Mata Pelajaran';
@@ -35,6 +35,7 @@ class MapelResource extends Resource
                 Forms\Components\TextInput::make('nama')
                     ->label('Nama Mapel')
                     ->required()
+                    ->placeholder('Masukkan Nama Mata Pelajaran')
                     ->unique(ignoreRecord: true, table: 'mapel', column: 'nama')
                     ->validationMessages([
                         'unique' => 'Mapel ini sudah pernah ditambahkan.',
@@ -43,6 +44,7 @@ class MapelResource extends Resource
 
                 Forms\Components\TextInput::make('type')
                     ->label('Tipe Mapel')
+                    ->placeholder('Masukkan Tipe Mata Pelajaran')
                     ->required()
                     ->maxLength(255),
 
@@ -57,21 +59,21 @@ class MapelResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('nama')
                     ->label('Nama Mapel')
-                    ->sortable()
                     ->limit(30)
+                    ->toggleable()
                     ->searchable(),
                 Tables\Columns\TextColumn::make('type')
-                    ->label('Type Mapel')
-                    ->sortable()
+                    ->label('Tipe Mapel')
                     ->limit(30)
+                    ->toggleable()
                     ->searchable(),
                 Tables\Columns\TextColumn::make('created_at')
-                    ->label('Create')
+                    ->label('Dibuat Pada')
                     ->toggleable()
                     ->dateTime('d M Y - H:i'),
                 Tables\Columns\TextColumn::make('updated_at')
-                    ->label('Update')
-                    ->toggleable()
+                    ->label('Diperbarui Pada')
+                    ->toggleable(isToggledHiddenByDefault: true)
                     ->dateTime('d M Y - H:i'),
             ])
             ->filters([

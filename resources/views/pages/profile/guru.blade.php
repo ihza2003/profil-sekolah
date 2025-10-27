@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Guru Kami')
+@section('title', 'Guru')
 
 @push('styles')
 <link href="{{ asset('CSS/profil.css') }}" rel="stylesheet">
@@ -7,10 +7,10 @@
 
 @section('content')
 <x-Hero-Header
-    title="Guru Kami"
+    title="Guru"
     :breadcrumb="[
         ['label' => 'Beranda', 'url' => route('beranda')],
-        ['label' => 'Guru Kami', 'url' => route('profile.guru')]
+        ['label' => 'Guru', 'url' => route('profile.guru')]
     ]" />
 <x-Search-ui route="{{ route('profile.guru.search') }}" />
 <x-profile.Konten-guru :guru="$guru" />

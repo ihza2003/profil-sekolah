@@ -28,6 +28,7 @@ class StatistikSekolahResource extends Resource
                 Forms\Components\TextInput::make('tahun_ajaran')
                     ->label('Tahun Ajaran')
                     ->required()
+                    ->placeholder('Contoh: 2023/2024')
                     ->maxLength(255),
                 Forms\Components\TextInput::make('jumlah_guru')
                     ->label('Jumlah Guru')
@@ -57,20 +58,18 @@ class StatistikSekolahResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('tahun_ajaran')->label('Tahun Ajaran')->sortable()->searchable(),
-                Tables\Columns\TextColumn::make('jumlah_guru')->label('Jumlah Guru')->sortable()->searchable(),
-                Tables\Columns\TextColumn::make('jumlah_kelas')->label('Jumlah Kelas')->sortable()->searchable(),
-                Tables\Columns\TextColumn::make('jumlah_siswa')->label('Jumlah Siswa')->sortable()->searchable(),
+                Tables\Columns\TextColumn::make('tahun_ajaran')->label('Tahun Ajaran')->searchable()->toggleable(),
+                Tables\Columns\TextColumn::make('jumlah_guru')->label('Jumlah Guru')->searchable()->toggleable(),
+                Tables\Columns\TextColumn::make('jumlah_kelas')->label('Jumlah Kelas')->searchable()->toggleable(),
+                Tables\Columns\TextColumn::make('jumlah_siswa')->label('Jumlah Siswa')->searchable()->toggleable(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->label('Dibuat Pada')
                     ->dateTime('d M Y H:i')
-                    ->sortable()
-                    ->searchable(),
+                    ->toggleable(),
                 Tables\Columns\TextColumn::make('updated_at')
-                    ->label('Diupdate Pada')
+                    ->label('Diperbarui Pada')
                     ->dateTime('d M Y H:i')
-                    ->sortable()
-                    ->searchable(),
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 //

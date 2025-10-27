@@ -28,7 +28,7 @@ class VisiResource extends Resource
 
     public static function getPluralModelLabel(): string
     {
-        return 'Daftar Visi, Misi, & Tujuan';
+        return 'Visi, Misi, & Tujuan';
     }
 
 
@@ -39,6 +39,7 @@ class VisiResource extends Resource
                 Forms\Components\RichEditor::make('sejarah')
                     ->label('Sejarah')
                     ->columnSpanFull()
+                    ->required()
                     ->toolbarButtons([
                         'bold',
                         'italic',
@@ -83,7 +84,7 @@ class VisiResource extends Resource
 
 
                 Forms\Components\Repeater::make('tujuan')
-                    ->label('tujuan')
+                    ->label('Tujuan')
                     ->schema([
                         Forms\Components\TextInput::make('tujuan')
                             ->label('tujuan')
@@ -118,26 +119,42 @@ class VisiResource extends Resource
                     ->label('Sejarah')
                     ->limit(50)
                     ->html()
-                    ->wrap(),
+                    ->wrap()
+                    ->toggleable(),
 
                 Tables\Columns\TextColumn::make('visi')
                     ->label('Visi')
                     ->limit(50)
-                    ->wrap(),
+                    ->wrap()
+                    ->toggleable(),
 
                 Tables\Columns\TextColumn::make('misi')
                     ->label('Misi')
                     ->formatStateUsing(function ($state) {
                         return is_array($state) ? implode(', ', $state) : $state;
                     })
-                    ->wrap(),
+                    ->wrap()
+                    ->limit(50)
+                    ->toggleable(),
 
                 Tables\Columns\TextColumn::make('tujuan')
                     ->label('Tujuan')
                     ->formatStateUsing(function ($state) {
                         return is_array($state) ? implode('< br >', $state) : $state;
                     })
-                    ->wrap(),
+                    ->wrap()
+                    ->limit(80)
+                    ->toggleable(),
+                Tables\Columns\TextColumn::make('created_at')
+                    ->label('Dibuat Pada')
+                    ->wrap()
+                    ->dateTime('d M Y - H:i')
+                    ->toggleable(),
+                Tables\Columns\TextColumn::make('updated_at')
+                    ->label('Diperbarui Pada')
+                    ->wrap()
+                    ->dateTime('d M Y - H:i')
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 //

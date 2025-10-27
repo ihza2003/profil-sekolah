@@ -8,10 +8,10 @@
 
 @section('content')
 <x-Hero-Header
-    title="Kontak Kami"
+    title="Kontak"
     :breadcrumb="[
         ['label' => 'Beranda', 'url' => route('beranda')],
-        ['label' => 'Konta Kami', 'url' => route('kontak')]
+        ['label' => 'Kontak', 'url' => route('kontak')]
     ]" />
 <div class="kontak-section py-5 bg-light">
     <div class="container">
@@ -53,7 +53,7 @@
                     <h4 class="fs-5 fw-bold text-primary mt-5">Media Sosial</h4>
                     <div class="d-flex gap-3 mt-3">
                         @if($medsos?->twitter)
-                        <a href="{{ $medsos->twitter }}" target="_blank" class="sosmed-icon bg-twitter"><i class="bi bi-twitter"></i></a>
+                        <a href="{{ $medsos->twitter }}" target="_blank" class="sosmed-icon bg-twitter"><i class="bi bi-twitter-x"></i></a>
                         @endif
                         @if($medsos?->instagram)
                         <a href="{{$medsos->instagram}}" target="_blank" class="sosmed-icon bg-instagram"><i class="bi bi-instagram"></i></a>

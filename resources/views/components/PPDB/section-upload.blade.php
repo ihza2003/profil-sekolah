@@ -1,7 +1,7 @@
 <div class="row g-3">
     <div class="col-md-12 mt-5 text-center">
         <h2 class="fs-6 fw-bolder">Upload Dokumen Pendukung</h2>
-        <small class="fw-normal">Silakan upload dokumen dengan jelas. Ukuran file minimal 1 MB, maksimum 10 MB, dalam format PDF/JPG/PNG.</small>
+        <p class="fw-normal">Silakan upload dokumen dengan jelas. Ukuran file maksimum 10 MB, dalam format PDF/JPG/PNG.</p>
     </div>
 
     {{-- Pas Foto --}}
@@ -40,7 +40,7 @@
     {{-- KIA --}}
     <div class="mb-4">
         <label class="form-label fw-semibold">Scan Kartu Identitas Anak (KIA) <span class="text-muted">(jika ada)</span></label>
-        <small class="d-block text-muted">Maks 1 MB. Format: PDF/JPG/PNG.</small>
+        <small class="d-block text-muted">Maks 10 MB. Format: PDF/JPG/PNG.</small>
         <input class="form-control @error('kia') is-invalid @enderror" type="file" name="kia" accept=".pdf,.jpg,.jpeg,.png">
         @error('kia') <div class="invalid-feedback">{{ $message }}</div> @enderror
     </div>

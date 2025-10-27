@@ -27,7 +27,7 @@ class PrestasiResource extends Resource
     }
     public static function getPluralModelLabel(): string
     {
-        return 'Daftar Prestasi';
+        return 'Prestasi';
     }
 
     protected static ?string $navigationGroup = 'Kelola Informasi';
@@ -40,28 +40,6 @@ class PrestasiResource extends Resource
                     ->maxLength(100)
                     ->placeholder('Masukkan Judul Prestasi maksimal 100 karakter'),
 
-                Forms\Components\RichEditor::make('isi')
-                    ->label('Deskripsi')
-                    ->columnSpanFull()
-                    ->toolbarButtons([
-                        'bold',
-                        'italic',
-                        'underline',
-                        'strike',
-                        'bulletList',
-                        'orderedList',
-                        'blockquote',
-                        'link',
-                        'h2',
-                        'h3',
-                        'codeBlock',
-                    ])
-                    ->required()
-                    ->placeholder('Masukkan Deskripsi Prestasi Setidaknya 20 karakter')
-                    ->rules(['min:20'])
-                    ->validationMessages([
-                        'min' => 'Deskripsi Prestasi harus terdiri dari setidaknya 20 karakter.',
-                    ]),
                 Forms\Components\FileUpload::make('gambar')
                     ->required()
                     ->disk('public')
@@ -98,6 +76,30 @@ class PrestasiResource extends Resource
                     )
 
                     ->deleteUploadedFileUsing(fn($file) => $file && \Storage::disk('public')->delete($file)),
+
+                Forms\Components\RichEditor::make('isi')
+                    ->label('Deskripsi')
+                    ->columnSpanFull()
+                    ->toolbarButtons([
+                        'bold',
+                        'italic',
+                        'underline',
+                        'strike',
+                        'bulletList',
+                        'orderedList',
+                        'blockquote',
+                        'link',
+                        'h2',
+                        'h3',
+                        'codeBlock',
+                    ])
+                    ->required()
+                    ->placeholder('Masukkan Deskripsi Prestasi Setidaknya 20 karakter')
+                    ->rules(['min:20'])
+                    ->validationMessages([
+                        'min' => 'Deskripsi Prestasi harus terdiri dari setidaknya 20 karakter.',
+                    ]),
+
 
                 Forms\Components\Hidden::make('admin_id')
                     ->default(fn() => auth('admin')->id()),

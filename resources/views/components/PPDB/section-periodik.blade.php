@@ -1,7 +1,7 @@
 <div class="row g-3">
 
     <div class="col-md-12 mt-5 text-center">
-        <h2 class="fs-6 fw-bolder">DATA PERIODIK PESERTA DIDIK BARU</h2>
+        <h2 class="fs-6 fw-bolder">Data Periodik Peserta Didik Baru</h2>
         <p class="fw-normal">Isilah data yang diminta dengan sebenar-benarnya.</p>
     </div>
 

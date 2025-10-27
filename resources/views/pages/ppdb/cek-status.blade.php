@@ -33,7 +33,7 @@
                     @enderror
                 </div>
                 <div class="text-center mt-4">
-                    <button class="btn btn-check-status px-4 py-2">
+                    <button class="btn btn-check-status">
                         <i class="bi bi-search"></i> Cek Status
                     </button>
                 </div>

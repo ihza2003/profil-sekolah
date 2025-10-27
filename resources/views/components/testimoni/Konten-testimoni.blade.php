@@ -10,7 +10,7 @@
                         </div>
                         <div class="col-md-8">
                             <div class="card-body">
-                                <h5 class="card-title fw-bold  mb-0">{{$t->nama}}</h5>
+                                <h5 class="card-title fw-bold  mb-1">{{$t->nama}}</h5>
                                 <p class="text-muted mb-1">{{$t->status}} </p>
                                 @if($t?->posisi)
                                 <p class="text-success fst-italic mb-2" style="font-size: 0.95rem;">

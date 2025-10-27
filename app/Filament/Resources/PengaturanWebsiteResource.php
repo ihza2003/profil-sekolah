@@ -32,7 +32,7 @@ class PengaturanWebsiteResource extends Resource
                     ->columnSpanFull()
                     ->disk('public')
                     ->directory('landing')
-                    ->placeholder('Maks: 5MB, Format: JPG, JPEG, PNG')
+                    ->placeholder('Di rekomendasikan gambar lanscape (rasio 16:9) dengan Maks: 5MB, Format: JPG, JPEG, PNG')
                     ->image()
                     ->imagePreviewHeight('150')
                     ->maxSize(5120)
@@ -45,7 +45,7 @@ class PengaturanWebsiteResource extends Resource
                 Forms\Components\TextInput::make('tahun_footer')
                     ->label('Tahun Footer')
                     ->numeric()
-                    ->placeholder('Tulis tahun footer…')
+                    ->placeholder('Tulis tahun footer website, Contoh: 2024')
                     ->minLength(4)
                     ->maxLength(4)
                     ->required(),
@@ -73,9 +73,11 @@ class PengaturanWebsiteResource extends Resource
 
                 Tables\Columns\TextColumn::make('created_at')
                     ->label('Dibuat Pada')
+                    ->toggleable()
                     ->dateTime('d M Y - H:i'),
                 Tables\Columns\TextColumn::make('updated_at')
                     ->label('Diperbarui Pada')
+                    ->toggleable()
                     ->dateTime('d M Y - H:i'),
             ])
             ->filters([

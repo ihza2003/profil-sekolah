@@ -26,6 +26,6 @@ class EditInformasippdb extends EditRecord
 
     public function getTitle(): string
     {
-        return 'Edit Informasi PPDB';
+        return 'Ubah Informasi PPDB';
     }
 }
