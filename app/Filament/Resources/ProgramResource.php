@@ -20,16 +20,14 @@ class ProgramResource extends Resource
     protected static ?string $model = Program::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-light-bulb';
+
     protected static ?string $navigationGroup = 'Kelola Program & Ekstrakurikuler';
+
+    protected static ?string $navigationLabel = 'Program Unggulan';
 
     public static function getPluralModelLabel(): string
     {
         return 'Program unggulan';
-    }
-
-    public static function getNavigationLabel(): string
-    {
-        return 'Program Unggulan';
     }
 
     public static function form(Form $form): Form

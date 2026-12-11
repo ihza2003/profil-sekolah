@@ -21,10 +21,7 @@ class VisiResource extends Resource
 
     protected static ?string $navigationGroup = 'Kelola Profil Sekolah';
 
-    public static function getNavigationLabel(): string
-    {
-        return 'Visi, Misi, & Tujuan';
-    }
+    protected static ?string $navigationLabel = 'Visi, Misi, & Tujuan';
 
     public static function getPluralModelLabel(): string
     {

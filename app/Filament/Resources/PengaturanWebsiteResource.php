@@ -63,12 +63,10 @@ class PengaturanWebsiteResource extends Resource
                     ->label('Foto landing')
                     ->disk('public')
                     ->wrap()
-                    ->searchable()
                     ->toggleable(),
 
                 Tables\Columns\TextColumn::make('tahun_footer')
                     ->label('Tahun Footer')
-                    ->searchable()
                     ->toggleable(),
 
                 Tables\Columns\TextColumn::make('created_at')

@@ -152,7 +152,7 @@ class Admin extends Authenticatable implements FilamentUser
     // Relasi one-to-one dengan model statistik sekolah
     public function statistik()
     {
-        return $this->hasOne(StatistikSekolah::class);
+        return $this->hasMany(StatistikSekolah::class);
     }
 
     // Relasi One-to-one dengan model Pengaturan Website

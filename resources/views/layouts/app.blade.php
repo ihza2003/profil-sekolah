@@ -41,23 +41,6 @@
             once: true
         });
 
-        // untuk card guru
-        document.addEventListener('DOMContentLoaded', function() {
-            const cards = document.querySelectorAll('.card-guru');
-
-            cards.forEach(card => {
-                card.addEventListener('click', function() {
-                    // Tutup overlay lain dulu (biar hanya satu yang aktif)
-                    cards.forEach(c => {
-                        if (c !== card) c.classList.remove('active');
-                    });
-
-                    // Toggle overlay dari card yang diklik dan menghilangkan overlay jika sudah di klik keduanya 
-                    card.classList.toggle('active');
-                });
-            });
-        });
-
         // Inisialisasi Swiper testimoni
         var swiper = new Swiper(".mySwiper", {
             slidesPerView: 1,
@@ -81,6 +64,8 @@
             }
         });
 
+
+        // Animasi penghitung angka statistik
         function animateCount(el) {
             const target = +el.getAttribute('data-count');
             let count = 0;

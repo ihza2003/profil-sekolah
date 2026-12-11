@@ -10,12 +10,12 @@ class EditProfil extends EditRecord
 {
     protected static string $resource = ProfilResource::class;
 
-    protected function getHeaderActions(): array
-    {
-        return [
-            Actions\DeleteAction::make(),
-        ];
-    }
+    // protected function getHeaderActions(): array
+    // {
+    //     return [
+    //         Actions\DeleteAction::make(),
+    //     ];
+    // }
 
     protected function getRedirectUrl(): string
     {

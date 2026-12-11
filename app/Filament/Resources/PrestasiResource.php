@@ -21,10 +21,12 @@ class PrestasiResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-trophy';
 
-    public static function getNavigationLabel(): string
-    {
-        return 'Prestasi';
-    }
+    protected static ?string $navigationLabel = 'Prestasi';
+
+    // public static function getNavigationLabel(): string
+    // {
+    //     return 'Prestasi';
+    // }
     public static function getPluralModelLabel(): string
     {
         return 'Prestasi';

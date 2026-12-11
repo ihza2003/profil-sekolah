@@ -13,7 +13,7 @@ class ListFormPPDBS extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            Actions\CreateAction::make()->label('Tambah Siswa'),
+            Actions\CreateAction::make()->label('Tambah Pendaftar'),
         ];
     }
 }
